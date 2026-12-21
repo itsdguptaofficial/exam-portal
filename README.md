@@ -1,98 +1,140 @@
 # Coding Exam Portal
 
-A self-hosted coding exam platform built with **FastAPI**, **Vanilla HTML/CSS/JavaScript (ES Modules) + CodeMirror 6**, **thread-safe atomic JSON file storage**, and **Docker-sandboxed code execution** for Python 3 and JavaScript (Node.js).
+A simple website for running **timed Python and JavaScript coding exams** — similar to LeetCode, designed for classrooms, colleges, and practice tests.
 
-## Architecture Highlights
+Students can read a problem, write code right in the browser (on a laptop or Android phone), test their code against examples, and submit their final answer. Teachers (Admins) can create problems, schedule exams, and watch live student progress.
 
-- **Single-process FastAPI server** (`--workers 1`) keeping the in-memory `queue.Queue`, sliding-window rate limiter, and per-file `threading.RLock` locks coherent.
-- **Atomic JSON persistence** in `backend/data/*.json` via temp file write + `flush()` + `os.fsync()` + `os.replace()`.
-- **Hardened Docker RCE sandbox** using in-memory tar injection, `network_mode="none"`, `read_only=True`, `tmpfs`, `mem_limit` + `memswap_limit`, `nano_cpus`, `pids_limit`, `cap_drop=["ALL"]`, `security_opt=["no-new-privileges:true"]`, non-root user `65534:65534`, wall-clock timeouts, `OOMKilled` (`MLE`) detection, output truncation, and guaranteed container cleanup.
-- **Single-active-session JWT auth** (`jti` checked on every request against `users.json`).
-- **Cross-platform proctoring** with Android-safe false-positive filtering (`fullscreen_exit` and `window_blur` ignored on Android), weighted violation scoring, threshold auto-lock, and admin unlock/time extension.
-- **Zero-build Vanilla frontend** with CodeMirror 6 via pinned ES module CDN imports, desktop split-pane layout, and Android 3-tab (`dvh`-safe) responsive layout.
+---
 
-## Setup (Local Development)
+## What It Does
 
-### Prerequisites
+- **For Students**
+  - Sign up and log in (only one device can be logged in at a time).
+  - See upcoming, open, and completed exams in one dashboard.
+  - Write and run **Python 3** or **JavaScript** code inside the browser.
+  - Work on a **desktop/laptop** (split-screen view) or an **Android phone** (easy 3-tab view).
+  - Code is saved automatically so you don't lose progress if you refresh.
+  - Built-in timer controlled by the server (can't be cheated by changing your clock).
+- **For Teachers / Admins**
+  - Create and edit coding problems with example tests and hidden grading tests.
+  - Create exams with a start/end time, duration, and point weights.
+  - Monitor students live: see scores, submission history, and rule warnings.
+  - Unlock a student's exam or give extra time if they had a genuine issue.
+- **Safety & Fair Play**
+  - Student code runs inside isolated **Docker containers** (no internet access, strict time and memory limits) so bad or infinite code can never harm the server.
+  - Detects tab switching, copy/paste attempts, and right-clicking.
+  - On **Android phones**, keyboard pop-ups and notifications do **not** count as rule violations.
 
-- **Python 3.11+**
-- **Docker Desktop** (Windows/macOS) or **Docker Engine** (Linux)
+---
 
-### 1. Create virtualenv & install dependencies
+## Before You Start
+
+You need two free programs installed on the computer running the portal:
+
+1. **Python 3.11 or newer** — runs the portal website.
+2. **Docker Desktop** (Windows/Mac) or **Docker Engine** (Linux) — safely runs student code.
+
+> **Tip:** Make sure Docker Desktop is open and says **Engine running** before students try to run code.
+
+---
+
+## How to Start the Portal (Step by Step)
+
+Open **PowerShell** (Windows) or **Terminal** (Mac/Linux) inside the project folder and run these steps one by one.
+
+### Step 1: Set up Python packages (first time only)
 
 **Windows (PowerShell):**
 ```powershell
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-**macOS / Linux:**
+**Mac / Linux:**
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-### 2. Configure environment
+### Step 2: Create your settings file (first time only)
 
-Copy `.env.example` to `.env` and set a strong `JWT_SECRET_KEY` and `SEED_ADMIN_PASSWORD`:
+Copy `.env.example` and rename the copy to `.env`.
 
+**Windows (PowerShell):**
 ```powershell
 Copy-Item .env.example .env
 ```
 
-### 3. Build Docker sandbox runner images
+**Mac / Linux:**
+```bash
+cp .env.example .env
+```
 
+Open `.env` in any text editor (like Notepad) and change:
+- `JWT_SECRET_KEY` — replace with any long random text.
+- `SEED_ADMIN_PASSWORD` — set your own admin password.
+
+### Step 3: Prepare the safe code runners (first time only)
+
+Make sure **Docker** is running, then run:
 ```bash
 python -m backend.scripts.build_sandboxes
 ```
 
-Or manually:
-
-```bash
-docker build -t exam-runner-python:latest -f sandbox-images/python-runner.Dockerfile .
-docker build -t exam-runner-js:latest -f sandbox-images/js-runner.Dockerfile .
-```
-
-### 4. Seed sample data
+### Step 4: Add starter accounts and practice problems (first time only)
 
 ```bash
 python -m backend.scripts.seed_data
 ```
 
-Creates (idempotently):
-- Admin account (from `.env`: `admin` / `ChangeMeAdmin123!` by default)
-- Sample student account (`student` / `StudentPass123!`)
-- 2 coding problems (*Sum of Two Numbers*, *Reverse a String*) with sample and hidden test cases
-- 1 published sample exam
+This creates:
+- **Admin login:** `admin` / `ChangeMeAdmin123!` *(or whatever you set in `.env`)*
+- **Sample student login:** `student` / `StudentPass123!`
+- **2 starter problems:** *Sum of Two Numbers* and *Reverse a String*
+- **1 practice exam** so you can try everything right away
 
-### 5. Run the server
+### Step 5: Start the website
 
 ```bash
 uvicorn backend.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-Open `http://localhost:8000` (or `http://<your-lan-ip>:8000` from an Android device on the same Wi-Fi).
+Now open your browser and go to:
+- **On the same computer:** `http://localhost:8000`
+- **From a phone or another laptop on the same Wi-Fi:** `http://<your-computer-ip>:8000`
 
-## Running Tests
+---
 
+## Main Pages
+
+| Who | Page | URL |
+|---|---|---|
+| Everyone | Login / Sign Up | `/` |
+| Student | My Exams | `/dashboard` |
+| Admin | Exam Manager | `/admin` |
+| Admin | Problem Builder | `/admin/problems` |
+
+---
+
+## Running Tests (Optional)
+
+If you want to verify everything is working properly:
 ```bash
 pytest -v
 ```
+*(Live Docker tests are automatically skipped if Docker isn't running.)*
 
-> Note: Live Docker sandbox tests in `tests/test_sandbox_security.py` automatically skip if the Docker daemon is not running or runner images have not been built yet. Mocked sandbox hardening tests always run.
+---
 
-## Production Deployment
+## Common Questions
 
-1. Build `exam-runner-python:latest` and `exam-runner-js:latest` on the Linux host.
-2. Generate a strong 64-character hex `JWT_SECRET_KEY` and set `APP_ENV=production` in `.env`.
-3. Launch via Docker Compose:
-   ```bash
-   docker compose up -d --build
-   ```
-4. Place **Nginx** or **Caddy** in front for HTTPS/TLS (required for full browser security APIs on non-localhost origins).
-5. Schedule daily backups of `backend/data/*.json`.
-6. **Scale note:** If concurrent submissions exceed ~15–20 simultaneous students, swap `backend/storage/repositories.py` to Python's built-in `sqlite3` (WAL mode) while keeping models, routers, and frontend unchanged.
+**Can I put this on Vercel?**
+No. Vercel is built for simple websites and cannot run Docker containers or save exam data files directly. For a public link, host it on a **Linux VPS** (like Ubuntu on DigitalOcean, AWS, or Hetzner) using `docker compose up -d --build`, with a domain and HTTPS (Caddy or Nginx).
+
+**Where is the exam data saved?**
+Everything is stored as simple JSON files inside the `backend/data/` folder. To back up your exams and grades, just copy that folder somewhere safe.
+
+**Do I need to rebuild anything when I edit the website?**
+No. The frontend uses plain HTML, CSS, and JavaScript — refresh the page and your changes show up right away.
