@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Live Monitor — Coding Exam Portal</title>
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="exam-title">Exam Monitor</h1>
+        <p class="page-subtitle" id="exam-subtitle">Live student status, scores, and violation audit log.</p>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
+        <label class="checkbox-row">
+          <input type="checkbox" id="auto-refresh-toggle" checked />
+          <span>Auto-refresh (10s)</span>
+        </label>
+        <button type="button" class="btn btn-sm" id="refresh-btn">Refresh</button>
+        <a class="btn btn-sm" href="/admin">Back to Exams</a>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Student</th>
+            <th>Status</th>
+            <th>Device</th>
+            <th>Score</th>
+            <th>Violations</th>
+            <th>Submissions</th>
+            <th>Started</th>
+            <th>Audit</th>
+          </tr>
+        </thead>
+        <tbody id="results-tbody">
+          <tr><td colspan="8" class="empty-state">Loading sessions...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+  <script type="module" src="/static/js/pages/admin-monitor-page.js"></script>
+</body>
+</html>

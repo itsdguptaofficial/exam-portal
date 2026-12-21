@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Exam Workspace — Coding Exam Portal</title>
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/exam.css" />
+</head>
+<body>
+  <div class="exam-shell" id="exam-shell" data-mobile-tab="problem">
+    <header class="exam-topbar">
+      <div class="exam-topbar-left">
+        <span class="exam-title-text" id="exam-title">Loading...</span>
+        <div class="problem-pills" id="problem-pills"></div>
+      </div>
+      <div class="exam-topbar-right">
+        <span class="violation-pill tabular" id="violation-pill">0 / 10</span>
+        <span class="timer-pill tabular" id="timer-pill">--:--</span>
+        <button type="button" class="btn btn-danger btn-sm" id="finish-btn">Finish</button>
+      </div>
+    </header>
+
+    <div class="mobile-tabs" role="tablist">
+      <button type="button" class="mobile-tab active" data-tab="problem">Problem</button>
+      <button type="button" class="mobile-tab" data-tab="code">Code</button>
+      <button type="button" class="mobile-tab" data-tab="output">Output</button>
+    </div>
+
+    <div class="exam-workspace">
+      <section class="pane-problem" id="problem-pane">
+        <div class="empty-state">Loading problem...</div>
+      </section>
+
+      <section class="pane-right">
+        <div class="editor-pane">
+          <div class="editor-toolbar">
+            <div class="editor-toolbar-left">
+              <select class="form-select lang-select" id="language-select" aria-label="Language">
+                <option value="python">Python 3</option>
+                <option value="javascript">JavaScript (Node)</option>
+              </select>
+              <button type="button" class="btn btn-ghost btn-sm" id="reset-code-btn">Reset Starter</button>
+            </div>
+            <div class="editor-toolbar-right">
+              <span class="save-status" id="save-status">Saved</span>
+            </div>
+          </div>
+          <div class="editor-mount" id="editor-mount"></div>
+        </div>
+
+        <div class="console-pane">
+          <div class="console-toolbar">
+            <span style="font-size:0.75rem;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.04em;">Output</span>
+            <div class="console-actions">
+              <button type="button" class="btn btn-sm" id="run-btn">Run Samples</button>
+              <button type="button" class="btn btn-success btn-sm" id="submit-btn">Submit Solution</button>
+            </div>
+          </div>
+          <div class="console-body" id="console-body"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script type="module" src="/static/js/pages/exam-page.js"></script>
+</body>
+</html>

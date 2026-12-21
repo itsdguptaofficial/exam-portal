@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Sign In — Coding Exam Portal</title>
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/auth.css" />
+</head>
+<body>
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <div>
+          <h1>ExamPortal</h1>
+          <p>Sandboxed Python &amp; JavaScript coding assessments</p>
+        </div>
+      </div>
+
+      <div id="auth-notice" class="auth-notice hidden"></div>
+      <div id="auth-error" class="form-error hidden"></div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" class="auth-tab active" data-mode="login" role="tab" aria-selected="true">Sign In</button>
+        <button type="button" class="auth-tab" data-mode="register" role="tab" aria-selected="false">Register</button>
+      </div>
+
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-identifier">Username or Email</label>
+          <input class="form-input" id="login-identifier" type="text" autocomplete="username" required placeholder="e.g. student" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input class="form-input" id="login-password" type="password" autocomplete="current-password" required placeholder="Enter your password" />
+        </div>
+        <button type="submit" class="btn btn-primary auth-submit" id="login-submit-btn">Sign In</button>
+      </form>
+
+      <form id="register-form" class="hidden" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="reg-fullname">Full Name</label>
+          <input class="form-input" id="reg-fullname" type="text" autocomplete="name" required placeholder="Rahul Sharma" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-username">Username</label>
+          <input class="form-input" id="reg-username" type="text" autocomplete="username" required placeholder="rahul01 (letters, numbers, _)" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-email">Email</label>
+          <input class="form-input" id="reg-email" type="email" autocomplete="email" required placeholder="rahul@college.edu" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="reg-password">Password (min 8 characters)</label>
+          <input class="form-input" id="reg-password" type="password" autocomplete="new-password" required minlength="8" placeholder="Create a strong password" />
+        </div>
+        <button type="submit" class="btn btn-primary auth-submit" id="reg-submit-btn">Create Student Account</button>
+      </form>
+    </section>
+  </main>
+  <script type="module" src="/static/js/pages/login-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Exam Instructions — Coding Exam Portal</title>
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+  <main class="narrow-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title" id="exam-title">Loading exam...</h1>
+        <p class="page-subtitle" id="exam-desc"></p>
+      </div>
+      <a class="btn btn-sm" href="/dashboard">Back to Exams</a>
+    </div>
+
+    <div id="error-box" class="form-error hidden"></div>
+
+    <div class="info-kv-grid" id="meta-grid"></div>
+
+    <section class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:0.75rem;">
+        <h2 style="margin:0;font-size:1.05rem;">Exam Rules &amp; Integrity Checks</h2>
+        <span class="badge badge-info" id="device-badge">Detecting device...</span>
+      </div>
+      <ul class="rules-list" id="rules-list"></ul>
+
+      <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:1rem;">
+        <label class="checkbox-row">
+          <input type="checkbox" id="agree-checkbox" />
+          <span>I have read and agree to follow all exam rules.</span>
+        </label>
+        <div style="display:flex;justify-content:flex-end;gap:0.75rem;">
+          <button type="button" class="btn btn-primary" id="start-btn" disabled>Start Exam</button>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="/static/js/pages/instructions-page.js"></script>
+</body>
+</html>

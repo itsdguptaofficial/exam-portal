@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+
+# Environment
+.env
+
+# Runtime JSON Data (keep directory marker only)
+backend/data/*.json
+backend/data/*.tmp
+!backend/data/.gitkeep
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

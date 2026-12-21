@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Exam Summary — Coding Exam Portal</title>
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+  <main class="narrow-container">
+    <div id="banner-root"></div>
+    <div id="error-box" class="form-error hidden"></div>
+    <div class="info-kv-grid" id="summary-stats"></div>
+
+    <section class="card" style="margin-bottom:1.25rem;">
+      <h2 style="margin:0 0 0.9rem;font-size:1.05rem;">Per-Problem Breakdown</h2>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Problem</th>
+              <th>Difficulty</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="breakdown-body">
+            <tr><td colspan="3" class="empty-state">Loading...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div style="display:flex;justify-content:flex-end;">
+      <a class="btn btn-primary" href="/dashboard">Back to Dashboard</a>
+    </div>
+  </main>
+  <script type="module" src="/static/js/pages/summary-page.js"></script>
+</body>
+</html>

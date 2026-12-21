@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Admin Problems — Coding Exam Portal</title>
+  <link rel="stylesheet" href="/static/css/tokens.css" />
+  <link rel="stylesheet" href="/static/css/base.css" />
+  <link rel="stylesheet" href="/static/css/admin.css" />
+</head>
+<body>
+  <div id="navbar-root"></div>
+  <main class="page-container">
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Problem &amp; Test Case Builder</h1>
+        <p class="page-subtitle">Author coding problems, starter code, and sample/hidden test cases.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="new-problem-btn">New Problem</button>
+    </div>
+
+    <div class="admin-split">
+      <aside>
+        <div class="sidebar-list" id="problem-list">
+          <div class="empty-state">Loading...</div>
+        </div>
+      </aside>
+      <section class="card" id="editor-card">
+        <div class="empty-state">Select a problem or click "New Problem".</div>
+      </section>
+    </div>
+  </main>
+  <script type="module" src="/static/js/pages/admin-problems-page.js"></script>
+</body>
+</html>
